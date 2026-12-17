@@ -625,8 +625,8 @@ Brett prefers the look of DeborahRoseRealEstate.com, which he also built, and
 asked for its type on this site. From the visual audit of both sites.
 
 - **Two faces: Playfair Display for display, Geist for everything else.** Both
-  self-hosted from `public/fonts`, no CDN. Azo Sans is retired everywhere except
-  the closing crawl.
+  self-hosted from `public/fonts`, no CDN. Azo Sans is fully retired (see
+  the font licensing note below).
 - **Playfair only at 28px and up, only at weight 400.** It is a high-contrast
   Didone and its hairlines break up at small sizes, which matters for an older
   audience. It is opt-in through the `font-display` class; headings default to
@@ -656,9 +656,16 @@ asked for its type on this site. From the visual audit of both sites.
 - **Hero: white Playfair on a dark scrim, no text-shadow.** The scrim holds 0.72
   or denser across the whole text column at every width, which keeps white at
   7.8:1 even over a pure white frame.
-- **The closing crawl keeps Azo Sans and is not part of this system.** A
+- **The closing crawl uses Kumbh Sans and is not part of this system.** A
   `.crawl` rule re-points the font variables inside it so nothing site-wide can
   cascade in. Leave it that way.
+- **Font licensing rule (2026-12-17).** Only fonts with a licence the site
+  actually holds, which in practice means free OFL fonts (Google Fonts), and
+  always self-hosted from `public/fonts`, never loaded from Google's servers
+  (EU visitors). R-Typography's agent Fontradar flagged the self-hosted Azo Sans
+  files (ticket #25779465), so Azo Sans was replaced in the crawl by Kumbh Sans,
+  the closest free match, and its files were removed. Never add a commercial
+  font file to this repo without a web licence in hand.
 
 ## Scroll-driven motion
 
@@ -688,7 +695,7 @@ asked for its type on this site. From the visual audit of both sites.
   say only official artwork may be used and that the mark must never be
   recreated. So the site does not ship an approximation of it. Until the real
   files land, `BrokeredBy` renders "eXp Realty" as a plain identification line
-  in Azo Sans, which is a brokerage disclosure and not a fake logo. Anyone
+  in the site's body font, which is a brokerage disclosure and not a fake logo. Anyone
   tempted to "just make an SVG of it" should stop.
 - **How to drop the real logo in.** Put the full-colour and white-knockout files
   in `public/images/brand`, then fill `brokerageLogo`, `brokerageLogoLight`,

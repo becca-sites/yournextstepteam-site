@@ -56,22 +56,23 @@ const playfair = localFont({
 });
 
 /*
- * Azo Sans, kept for one section only: the closing crawl.
+ * Kumbh Sans, for one section only: the closing crawl.
  *
- * The crawl is deliberately left exactly as it was built, typeface included,
- * so its five faces are still declared here. They are no longer preloaded,
- * since nothing above the fold uses them; the browser fetches them when the
- * crawl's text first needs them.
+ * The crawl was built in Azo Sans, a commercial typeface the site had no confirmed
+ * web licence for. Kumbh Sans (SIL Open Font License, free on Google Fonts) is
+ * the closest free match: same double-storey a, single-storey g, near-identical
+ * width and weight. Self-hosted from public/fonts like every other face, so no
+ * visitor's browser ever contacts Google. There is no true italic; the crawl's
+ * two italic lines use the browser's slant, which is close to Azo's own italic.
+ * Not preloaded, since nothing above the fold uses it.
  */
-const azoSans = localFont({
+const crawlSans = localFont({
   src: [
-    { path: "../../public/fonts/AzoSans-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/AzoSans-Italic.woff2", weight: "400", style: "italic" },
-    { path: "../../public/fonts/AzoSans-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../../public/fonts/AzoSans-Bold.woff2", weight: "700", style: "normal" },
-    { path: "../../public/fonts/AzoSans-Black.woff2", weight: "900", style: "normal" },
+    { path: "../../public/fonts/KumbhSans-Regular-latin.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/KumbhSans-Medium-latin.woff2", weight: "500", style: "normal" },
+    { path: "../../public/fonts/KumbhSans-Bold-latin.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-azo",
+  variable: "--font-crawl",
   display: "swap",
   preload: false,
   fallback: [
@@ -131,7 +132,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-US"
-      className={`${geist.variable} ${playfair.variable} ${azoSans.variable}`}
+      className={`${geist.variable} ${playfair.variable} ${crawlSans.variable}`}
     >
       <head>
         {isNoIndex() && (

@@ -2145,3 +2145,26 @@ verification. Commit it if the dev server config is worth keeping.
 - **Vercel Web Analytics** added (rebuilt patch from session 1a6c2b16),
   installed with pnpm, with the lockfile unchanged and no package-lock.json.
 - Sitemap resubmitted in GSC: read Oct 24, Success.
+
+## 2026-12-17: Azo Sans replaced with Kumbh Sans (font licensing)
+
+- **Why.** R-Typography's licensing agent Fontradar (ticket #25779465) has
+  emailed since Oct 27 that the site self-hosts Azo Sans without a web licence,
+  mentioning a 15% penalty for non-response. Becca asked for a free Google font,
+  as close as possible, loaded from her own site so EU visitors never contact
+  Google.
+- **What changed.** The closing crawl, the only place Azo Sans was still used,
+  now uses Kumbh Sans (OFL) at 400, 500 and 700, Latin subset, self-hosted from
+  `public/fonts` via next/font/local. Chosen by rendering Azo next to 13 Google
+  candidates; Kumbh matched width and letterforms best. No true italic, so the
+  crawl's two italic lines use the browser's slant. Geist and Playfair were
+  already free Google fonts, self-hosted; no Google font requests exist
+  anywhere in the build.
+- **Azo Sans files.** Removing the five `AzoSans-*.woff2` files from
+  `public/fonts` is required so they are no longer served. They also remain in
+  this public repo's git history.
+
+### Still open
+
+- Reply to Fontradar once the change is live (draft prepared for Becca).
+- Decide whether to scrub Azo Sans from git history (repo is public).

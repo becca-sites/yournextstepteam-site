@@ -55,8 +55,8 @@
   --font-body: var(--font-sans-stack);
   --font-display-face: var(--font-serif-stack);
 
-  /* Azo Sans, now used only by the closing crawl. See the crawl scope below. */
-  --font-azo-stack: var(--font-azo), system-ui, sans-serif;
+  /* Kumbh Sans, used only by the closing crawl. See the crawl scope below. */
+  --font-crawl-stack: var(--font-crawl), system-ui, sans-serif;
 
   /*
    * Vertical rhythm, on an 8px base.
@@ -457,19 +457,19 @@ summary,
  * The closing crawl keeps its own type.
  *
  * The crawl is out of scope for this pass and is left exactly as it was built:
- * Azo Sans throughout, logo included. Its styles read --font-body, and its logo
+ * Kumbh Sans throughout (it replaced Azo Sans, a paid font), logo included. Its styles read --font-body, and its logo
  * is an h2 that inherits --font-heading, so without this the new site-wide
  * families would cascade straight into it. Re-pointing both variables inside
- * the crawl's own root restores Azo there and nowhere else, and the
+ * the crawl's own root applies Kumbh Sans there and nowhere else, and the
  * font-family puts back what its wrappers used to inherit from <body>. This is
  * the only rule outside the crawl's own block that targets it, and it gives the
  * crawl nothing it did not already have: every computed style inside it matches
  * main.
  */
 .crawl {
-  --font-body: var(--font-azo-stack);
-  --font-heading: var(--font-azo-stack);
-  font-family: var(--font-azo-stack);
+  --font-body: var(--font-crawl-stack);
+  --font-heading: var(--font-crawl-stack);
+  font-family: var(--font-crawl-stack);
 }
 
 /* Mosaic tile hover treatment (CCM parity). */
